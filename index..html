@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Hira ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;800&display=swap');
+body{margin:0;font-family:'Poppins',Arial,sans-serif;background:linear-gradient(180deg,#0F001A,#2A0A4A,#3B0A5A);text-align:center;overflow-x:hidden;min-height:100vh;color:#fff}
+.page{display:none;min-height:100vh;padding:20px;box-sizing:border-box}
+.active{display:block}
+h1{color:#E9D5FF;font-size:32px;font-weight:800;line-height:1.3;text-shadow:0 2px 20px rgba(233,213,255,0.3)}
+.subtitle{color:#C4B5FD;font-size:18px}
+.btn{padding:15px 38px;font-size:18px;border:none;border-radius:50px;background:linear-gradient(90deg,#A855F7,#EC4899);color:#fff;cursor:pointer;margin:12px;box-shadow:0 6px 20px rgba(168,85,247,0.5);font-weight:700}
+.msg-box{background:#1E0A35;border:1px solid #C4B5FD;border-radius:20px;padding:25px;margin:20px auto;max-width:680px;text-align:left;color:#fff;line-height:1.9;box-shadow:0 10px 40px rgba(0,0,0,0.6);font-size:17px;max-height:75vh;overflow-y:auto;white-space:pre-wrap}
+input{padding:14px 20px;border-radius:50px;border:2px solid #C4B5FD;font-size:18px;text-align:center;outline:none;background:#0F001A;color:#fff}
+.opt-btn{display:block;width:90%;max-width:420px;margin:10px auto;padding:14px;border-radius:16px;border:1px solid #C4B5FD;background:#2A0A4A;color:#fff;font-size:17px;cursor:pointer;text-align:left}
+.opt-btn.selected{background:#A855F7;border:2px solid #fff;font-weight:700}
+.opt-btn.correct{background:#16a34a;border:2px solid #fff}
+.lock-btn{padding:14px 30px;border:none;border-radius:50px;background:linear-gradient(90deg,#F59E0B,#EC4899);color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-top:12px}
+.particle{position:fixed;bottom:-20px;border-radius:50%;pointer-events:none;z-index:1;animation:floatP 8s linear forwards}
+@keyframes floatP{0%{transform:translateY(0) rotate(0deg);opacity:0} 20%{opacity:0.9} 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.yesno{display:flex;justify-content:center;gap:20px;margin-top:25px;flex-wrap:wrap}
+#loader{position:fixed;top:0;left:0;width:100%;height:100%;background:#0F001A;display:none;justify-content:center;align-items:center;flex-direction:column;z-index:9999}
+#loadBar{width:220px;height:12px;background:#333;border-radius:20px;overflow:hidden;margin-top:12px}
+#loadFill{height:100%;width:0%;background:linear-gradient(90deg,#A855F7,#EC4899);border-radius:20px;transition:0.2s}
+#congrats{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;padding:14px 28px;border-radius:50px;font-weight:800;font-size:18px;display:none;z-index:10000;box-shadow:0 10px 30px rgba(0,0,0,0.4);animation:pop 0.4s ease}
+@keyframes pop{0%{transform:translateX(-50%) scale(0.5);opacity:0} 100%{transform:translateX(-50%) scale(1);opacity:1}}
+.env-card{width:220px;height:140px;margin:20px auto;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:90px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,0.5);animation:pop2 0.4s ease}
+.env-white{background:#fff;border:2px solid #C4B5FD}
+.env-pink{background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff}
+@keyframes pop2{0%{transform:scale(0.6);opacity:0} 100%{transform:scale(1);opacity:1}}
+.love-line{font-family:'Great Vibes',cursive;font-size:36px;text-align:center;line-height:1.4;margin:4px 0;background:linear-gradient(90deg,#E9D5FF,#F472B6,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.love-line2{font-family:'Great Vibes',cursive;font-size:30px;text-align:center;line-height:1.4;margin:4px 0;color:#C4B5FD}
+.reason{background:#2A0A4A;border-left:4px solid #C4B5FD;padding:14px 18px;margin:12px 0;border-radius:12px;text-align:left;font-size:16px}
+.promise{background:linear-gradient(90deg,#0F001A,#3B0A5A);border:1px solid #C4B5FD;padding:16px;border-radius:14px;margin:12px 0;text-align:left}
+</style>
+</head>
+<body>
+<div id="congrats">🎉 Congratulations! 🎉</div>
+<div id="loader"><h1 style="font-size:24px;color:#E9D5FF">Loading Surprise... ✨</h1><div id="loadBar"><div id="loadFill"></div></div><p id="loadPct" style="color:#C4B5FD;font-weight:bold">0%</p></div>
+
+<div id="page1" class="page active"><h1>✨ A Special Gift For My Bestie ✨</h1><p class="subtitle">Made With Love, Just For You ❤️<br>Something Special Is Waiting For You...</p><button class="btn" onclick="goToPageWithLoading(2)">Next ➡️ 💖</button></div>
+
+<div id="page2" class="page"><h1>🔒 Secret Code 💛</h1><p class="subtitle">Enter The Secret Code...</p><input id="code" placeholder="Enter Secret Code..."><br><br><button class="btn" onclick="checkCode()">💌 Open Karo 💌</button><p id="error" style="color:#E9D5FF;font-weight:bold"></p></div>
+
+<div id="page3" class="page"><h1>💖 Ek Chota Sa Test 💖</h1><p class="subtitle">Dekhte hain tum mujhe kitna jaanti ho...</p><div class="msg-box" id="quizBox" style="white-space:normal;text-align:center"><h2 id="qText" style="color:#E9D5FF"></h2><p id="qCount" style="color:#C4B5FD"></p><div id="qOptions"></div><button id="lockBtn" class="lock-btn" style="display:none" onclick="lockAnswer()">🔒 LOCK MY ANSWER</button><p id="qError" style="color:#E9D5FF;font-weight:bold"></p></div></div>
+
+<div id="page4" class="page"><h1>THIS ENVELOPE ✉️ IS JUST FOR YOU ..!!</h1><div id="envArea"><div class="env-card env-white" onclick="nextEnvelope()">🤍</div><p class="subtitle">Tap To Open Envelope...</p></div><div id="envCounter" style="font-size:18px;color:#E9D5FF;font-weight:bold">Envelope 1 / 20 - White 🤍</div></div>
+
+<div id="page5" class="page"><h1>🎂 HAPPIEST BIRTHDAY MERI JAAN 🎂</h1><div class="msg-box" id="birthdayBox"></div><button class="btn" onclick="goToPageWithLoading(6)">Next Surprise ➡️ ✨</button></div>
+
+<div id="page6" class="page"><h1>💛 Reasons Why I Love You 💛</h1><div class="msg-box" style="white-space:normal"><div class="reason">1. Tumhari smile - jab tum hansti ho na, mera pura din acha ho jata hai 😍</div><div class="reason">2. Tumhara care karna - tum jaisa care koi nahi karta 🫶</div><div class="reason">3. Tumhari awaz - tumse baat kar ke sukoon milta hai ❤️</div><div class="reason">4. Tumhara gussa bhi cute lagta hai 🫣</div><div class="reason">5. Tum meri har baat samajhti ho, bina bole 🌸</div><div class="reason">6. Tumhare saath har moment special lagta hai ✨</div><div class="reason">7. Tum meri bestie bhi ho, meri jaan bhi ho 💍</div><div class="reason">8. Tumhare bina sab adhura lagta hai 🥺</div><div class="reason">9. Tum meri duaon ka jawab ho 🤲</div><div class="reason">10. Aur sab se bara reason - tum bas TUM ho, aur mujhe bas TUM chahiye ❤️</div></div><button class="btn" onclick="goToPageWithLoading(7)">Next ➡️ 💖</button></div>
+
+<div id="page7" class="page"><h1>🤍 My Promises For You 🤍</h1><div class="msg-box" style="white-space:normal"><div class="promise">💍 Promise 1: Main tumhe kabhi akela nahi chhorunga, chahe kuch bhi ho jaye.</div><div class="promise">💛 Promise 2: Tumhare har khushi mein pehle main hounga, har dukh mein bhi.</div><div class="promise">✨ Promise 3: Tumhari har choti choti khwahish ka khayal rakhunga.</div><div class="promise">🌸 Promise 4: Kabhi tumhe rone nahi dunga, hamesha hasaunga.</div><div class="promise">❤️ Promise 5: Tum meri bestie thi, ho, aur hamesha rahogi - ab meri girlfriend ban kar.</div></div><button class="btn" onclick="goToPageWithLoading(8)">Next ➡️ 💖</button></div>
+
+<div id="page8" class="page"><h1>📸 Our Memories 📸</h1><div class="msg-box" style="white-space:normal;text-align:center">Pehli baar jab tumse baat hui thi na...<br><br>Mujhe nahi pata tha ke tum meri zindagi ka itna bara hissa ban jaogi 🥺❤️<br><br>Har raat ki baatein, har choti si larai, har manana...<br><br>Sab kuch yaad hai mujhe.<br><br>Tumhare saath bitaya hua har lamha meri zindagi ki sab se pyari yaad hai 🌸<br><br>Aur main chahta hoon ke aane wali har yaad mein bhi bas TUM ho.<br><br><b style="color:#E9D5FF">Tum meri past ki sab se pyari yaad ho,<br>Aur future ka sab se pyara sapna ho ❤️</b></div><button class="btn" onclick="goToPageWithLoading(9)">And The Last Thing Is That ➡️ ✨</button></div>
+
+<div id="page9" class="page"><h1>💌 And The Last Thing Is That... 💍</h1><p class="subtitle">Something Real, From My Heart...</p><div class="msg-box" id="proposalBox" style="white-space:normal;text-align:center"><b style="font-size:26px;color:#E9D5FF">WILL YOU BE MY GIRLFRIEND FOREVER AND EVER? 💍❤️</b><p style="font-size:15px;color:#C4B5FD">No pressure. Just an honest answer from your heart.</p><div class="yesno"><button class="btn" style="background:linear-gradient(90deg,#16a34a,#22c55e)" onclick="sayYes()">YES ❤️</button><button class="btn" style="background:#555" onclick="sayNo()">NO 😔</button></div></div><div id="result"></div></div>
+
+<script>
+function createParticles(){var colors=['#E9D5FF','#C4B5FD','#fff','#EC4899'];for(var i=0;i<3;i++){var p=document.createElement('div');p.className='particle';var size=6+Math.random()*14;p.style.width=size+'px';p.style.height=size+'px';p.style.left=Math.random()*100+'vw';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.boxShadow='0 0 12px '+colors[Math.floor(Math.random()*colors.length)];if(Math.random()>0.6){p.textContent='✨';p.style.background='transparent';p.style.boxShadow='none';p.style.fontSize='18px';}document.body.appendChild(p);setTimeout(function(el){el.remove()},8000,p);}}
+setInterval(createParticles,900);
+function goToPageWithLoading(n){var loader=document.getElementById('loader');loader.style.display='flex';var fill=document.getElementById('loadFill');var pct=document.getElementById('loadPct');var w=0;var iv=setInterval(function(){w+=12;if(w>100) w=100;fill.style.width=w+'%';pct.textContent=w+'%';if(w>=100){clearInterval(iv);setTimeout(function(){loader.style.display='none';goToPage(n);},300);}},90);}
+function goToPage(n){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.getElementById('page'+n).classList.add('active');try{confetti({particleCount:100,spread:120,origin:{y:0.6},colors:['#A855F7','#EC4899','#ffffff']});}catch(e){}window.scrollTo(0,0);if(n==5) fillBirthday();}
+function checkCode(){var c=document.getElementById('code').value.toUpperCase().trim();if(c==="HIRA"){startQuiz();goToPageWithLoading(3);}else{document.getElementById('error').innerText="Wrong Code, Dobara Try Karo ❤️";}}
+
+var quiz=[
+{q:"1. Mera Favourite Colour Kaunsa Hai?",options:["Black 🖤","Pink 💗","Blue 💙","White 🤍"],correct:0},
+{q:"2. Meri Favourite Gari Kaunsi Hai?",options:["Civic 🚗","BMW M5 ✨","Audi ✨","Fortuner 🚙"],correct:1},
+{q:"3. Mujhe Sab Se Zyada Kaunsi Cheez Pasand Hai?",options:["Paisa 💸","Hira ❤️","Chai ☕","Sleep 😴"],correct:1},
+{q:"4. Mujhe Mobile Mein Sab Se Zyada Kaunsi App Pasand Hai?",options:["WhatsApp 💚","Instagram 📸","TikTok 🎵","YouTube ▶️"],correct:2},
+{q:"5. Main Kaunsi Game Khelta Hoon?",options:["Free Fire 🔥","PUBG 🔫","Ludo 🎲","Cricket 🏏"],correct:1}
+];
+var qi=0;var selected=-1;
+function startQuiz(){qi=0;selected=-1;showQ();}
+function showQ(){var qq=quiz[qi];document.getElementById('qText').innerText=qq.q;document.getElementById('qCount').innerText="Question "+(qi+1)+" / 5";document.getElementById('qError').innerText="";document.getElementById('lockBtn').style.display='none';selected=-1;var html="";for(var i=0;i<qq.options.length;i++){html+='<button class="opt-btn" id="opt'+i+'" onclick="selectOpt('+i+')">'+qq.options[i]+'</button>';}document.getElementById('qOptions').innerHTML=html;}
+function selectOpt(i){selected=i;document.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('selected')});document.getElementById('opt'+i).classList.add('selected');document.getElementById('lockBtn').style.display='inline-block';document.getElementById('qError').innerText="";}
+function lockAnswer(){
+  if(selected==-1) return;
+  var qq=quiz[qi];
+  if(selected===qq.correct){
+    document.getElementById('opt'+selected).classList.add('correct');
+    document.getElementById('opt'+selected).innerHTML=qq.options[selected]+" ✅";
+    var cg=document.getElementById('congrats');cg.style.display='block';cg.innerText="🎉 Congratulations! Correct Answer! 🎉";
+    try{confetti({particleCount:150,spread:120});}catch(e){}
+    document.getElementById('lockBtn').style.display='none';
+    setTimeout(function(){cg.style.display='none';qi++;if(qi>=quiz.length){goToPageWithLoading(4);}else{showQ();}},1500);
+  } else {
+    document.getElementById('qError').innerText="Wrong Hai Jaanu 🥺 Dobara Select Karo Aur Lock Karo ❤️";
+    selected=-1;document.querySelectorAll('.opt-btn').forEach(function(b){b.classList.remove('selected')});document.getElementById('lockBtn').style.display='none';
+  }
+}
+
+var envCount=1;var totalEnv=20;
+function nextEnvelope(){if(envCount>=totalEnv){document.getElementById('envArea').innerHTML='<div class="env-card env-pink">💌</div><p class="subtitle">Final Envelope Opened! 💖</p>';document.getElementById('envCounter').textContent='Final Envelope Opened...';try{confetti({particleCount:200,spread:150});}catch(e){}setTimeout(function(){goToPageWithLoading(5);},1200);return;}envCount++;var isWhite=(envCount%2==1);var cls=isWhite?'env-white':'env-pink';var emoji=isWhite?'🤍':'💗';var colorName=isWhite?'White 🤍':'Purple Pink 💜';document.getElementById('envArea').innerHTML='<div class="env-card '+cls+'" onclick="nextEnvelope()">'+emoji+'</div><p class="subtitle">Tap To Open Envelope...</p>';document.getElementById('envCounter').textContent='Envelope '+envCount+' / '+totalEnv+' - '+colorName;}
+function fillBirthday(){if(document.getElementById('birthdayBox').innerHTML!="") return;var loveHTML="";for(var i=0;i<50;i++){if(i%2==0) loveHTML+='<div class="love-line">I Love You ♥️</div>';else loveHTML+='<div class="love-line2">I Love You So Much 🌸</div>';}var rest="\nAp k liye janu 💋🫣\nDear Bestie & My Janu 👥💗\nIn The Story Of My Life,\nYou are The Most Beautiful Chapter......♡🥹🎀🫀\nYou Are Not Just My Bestie,\nYou are My Janu, My Darling, My favourite Person......♡🌷🤍\nHar din Allah ka shukar karta hoon...\nKe meri zindagi mein tum jaisi pyari bestie hai...🫂🌸\nMujhe Nahi Pasand Ke Tumhein Koi Aur Daikhy Baat Shak Ki Nahi Hai 🌈❤️🫂\nMari jawn.......♥️ Mari zindagii......♥️\nMera sukoon .......♥️ Mera cheen........♥️\nMeri chaiiii ......♥️\nMera ishq .....♥️\nMari kainat .....♥️\nMeri rahat ..........♥️\nMari chahat ........♥️\nMari muskurhat .......♥️\nAp ke bena me adhura hu ♥️🌸🥹💍🫂🌎❤️🙈🫶🏻\nMari jaawn I love you 😘❤♥️\nMari JAN I LOVE YOU\nMari zindagii ka Kimte ehsasa ho Tom mah love ❤ Mera sukoon ho Mari shehzadi mujhe zindagiii ne kabhi kuch nahi dia tomhare elwa me tomhe khone sy darta hu bohut ziyada 🥺🤌🏻🫀 Sab kuch kar sagta hu me tom hare liye sab shor sakta hu Mera bachwaa Mari shunii I love you soo much jana 👥💋💗\nL O V E Cutieeeee 😩❤️\nKuch log hote hain pyar ke qabil\nPyar ke qabil, faqat pyar ke qabil\nMany manh happy returns of the day\nYou are that kind a person That Deserve YOU are a true Companion I wish you a Very Happy Birthday My Love Love You so much ❤️💗🤭 I L Y S M 🖇️🫶🙈 Yarr bachaaaa 3❤️\nHo to ek rasmi jahan warna chand ki bhi kahan salgrah hoti 🥺✨❤️🌸🦋🌎🤌🏻😫\nTeri zindagi ke sabhi din mubarak ho 🤍\nMere yaar to jo janam din mubarak ho!! 🌜🌎🤌🏻🫀✨🩷\nAllah Tala tumhein dunya ki har khushi de\nTumhari naseeb acha kare Ameen Sum Ameen ✨♥️🌸 Meri pyari si jaan ko HAPPY BIRTHDay\n...... Tum meri ho....... ✨💫🌼❤️\n....... Meri zindagi. .ho.......... ✨💫🌼❤️\n......... Puri dunya ho........ ✨💫🌼❤️\n........... jiger ka tukra ho...... ✨💫🌼❤️\n............. Meri jan ka tota ho... ✨💫🌼❤️\n............... Mera sb kuch ho........ ✨💫🌼❤️\n.............I miss you every time...... ✨💫🌼❤️\n..........I Love complete life................ ✨💫🌼❤️\n...... I hug you complete life................. ✨💫🌼❤️\n.. May bs ap se pyaar krta hu>>>>✨💫🌼❤️\nHappiest Birthday To My Whole World.🎂🌎 Happy Birthday To My long time Bestfriend,✨My Solumate,My Loving, Caring And Understable Person🫶🏻.I Could Never Forget Our Frndship And Enchanting Memories🥺.God Bless You!♥️ Enjoy Your Day And Keep smiling😊.I AM Thankful For Every Moment.✨I Wish Ever Happiness Never End You.💫You are my happiness❤️.You are the most beautiful person in my heart and my Life🫶🏻I love you so much meri Jaan🥺❤️🌎 Thanks for everything.... Thanks for being in my Life Thanks for showing my love cause no one really showed me that me before in a Friendship 🥲, Thanks for caring thanks for still being with me during a good and bad times...💖 I am so scared of losing You😢💔. I hate it whenever we don't talk to each other cause I'd miss you and so much, you make me so happy💓,My love🫀,My Beautiful😍,My cutiee❤️,My happiness😘,I feel so lucky to have you as my Best✨.I am so happy to come into your life♥️ Enjoy a very special day you truly deserve it💫 Success in every walk✨.Keep smiling😊 here's to achieving big dreams and accomplishing goals together❤️ Happiest Birthday meri Jaan♥️ I am so thankful for you being in my life❣️I am very glad to get to spend the whole day with you! I hope your birthday is everything you want it to be, and so much more🤗 God has bless me so many things in my life but the most has been you😘Thank you for opening your mind and soul❣️I hope you stay in my life forever❤️ I am blessed to call you my buddy. Your true friendship means everything to me. I just want you to know that you are special to me. I hope that this year brings you everything that you hope will it💞.May all true wishes come true with Allah Grace and you have another year of your Life full of laughter and🥺💓🫶🏻 once again.. Happyyyyyy❤️ Birrrrrrrrrrrrr💖 Thhhhhhhh💙 Dayyyyyyyy🧡 🫶🏻🥺❤️🌎 Happy Birthday To my loving friend! You are one person in my life that I will cherish to the end of time❤️🌎So many secret and confidences we have shared together there is no one else that know me better than you do😍❤️I shall always be grateful that I was blessed with someone as special as you in my life .you are my soul sister and best friend forever Dear Best buddy 😘";document.getElementById('birthdayBox').innerHTML=loveHTML+'<div style="white-space:pre-wrap">'+rest+'</div>';}
+function sayYes(){document.getElementById('proposalBox').style.display='none';document.getElementById('result').innerHTML="<h1>YOU SAID YES ❤️<\/h1><div class='msg-box' style='text-align:center'>WE ARE OFFICIALLY THE CUTEST COUPLE<br><br>Thank you MELI HIRA... You made my day. I really meant every word. Thank you for being in my life. You are now officially my girlfriend forever and ever. I love you meri jaan ❤️<br><br><b>Welcome to US ❤️<\/b><\/div>";try{confetti({particleCount:300,spread:160});}catch(e){}}
+function sayNo(){document.getElementById('proposalBox').style.display='none';document.getElementById('result').innerHTML="<h1>It's Okay, Take Your Time 🥺<\/h1><div class='msg-box' style='text-align:center'><b>I give you one more chance.<\/b><br><br>Take your time and think from your heart...<br><br>Our friendship will always stay the same.<br><br><div class='yesno'><button class='btn' style='background:linear-gradient(90deg,#16a34a,#22c55e)' onclick='sayYes()'>YES ❤️<\/button><button class='btn' style='background:#555' onclick='sayNo2()'>Still NO<\/button><\/div><\/div>";}
+function sayNo2(){document.getElementById('result').innerHTML="<h1>Understood ❤️<\/h1><div class='msg-box' style='text-align:center'>Thik hai Hira... Tumhari khushi sab se pehle hai.<br>Dosti hamesha rahegi.<br><br><button class='btn' onclick='goToPageWithLoading(1)'>Start Again 💌<\/button><\/div>";}
+window.goToPage=goToPage;window.goToPageWithLoading=goToPageWithLoading;window.checkCode=checkCode;window.sayYes=sayYes;window.sayNo=sayNo;window.sayNo2=sayNo2;window.nextEnvelope=nextEnvelope;window.selectOpt=selectOpt;window.lockAnswer=lockAnswer;
+</script>
+</body>
+</html>
